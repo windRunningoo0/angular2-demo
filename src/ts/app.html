@@ -1,77 +1,52 @@
-<div>
-    <table class="table table-bordered table-striped table-hover">
-        <thead>
-        <tr>
-            <th>序号</th>
-            <th>组件</th>
-            <th>效果</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>基本组件</td>
-            <td>
-                <basic></basic>
-            </td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>ng前缀的标签</td>
-            <td>
-                <ng-tag></ng-tag>
-            </td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>点击事件</td>
-            <td>
-                <click-event></click-event>
-            </td>
-        </tr>
-        <tr>
-            <th scope="row">4</th>
-            <td>键盘事件(key-up和key-down一样的效果)</td>
-            <td>
-                <keyup-event></keyup-event>
-            </td>
-        </tr>
-        <tr>
-            <th scope="row">4</th>
-            <td>键盘事件(enter和blur)</td>
-            <td>
-                <enter-blur-event></enter-blur-event>
-            </td>
-        </tr>
-        <tr>
-            <th scope="row">5</th>
-            <td>多组件</td>
-            <td>
-                <components-component></components-component>
-            </td>
-        </tr>
-        <tr>
-            <th scope="row">6</th>
-            <td>host属性</td>
-            <td>
-                <host-property></host-property>
-            </td>
-        </tr>
-        <tr>
-            <th scope="row">7</th>
-            <td>验证表单</td>
-            <td>
-                <validate-form></validate-form>
-            </td>
-        </tr>
-        <tr>
-            <th scope="row">8</th>
-            <td>http的服务</td>
-            <td>
-                <http-service></http-service>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+<div class="site-wrapper">
+  <section class="hero">
+    <div class="hero__glow hero__glow--one"></div>
+    <div class="hero__glow hero__glow--two"></div>
 
+    <div class="hero__content">
+      <p class="hero__badge">PERSONAL BRAND SITE</p>
+      <h1 class="hero__title">林澈 / CHEN LIN</h1>
+      <p class="hero__subtitle">专注于 <strong>体验驱动的前端开发</strong>，打造兼具设计冲击力与工程品质的数字作品。</p>
+
+      <div class="hero__tags">
+        <span *ngFor="let tag of profileTags" class="hero__tag">{{tag}}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="about card">
+    <h2>个人介绍</h2>
+    <p>
+      你好，我是林澈，一名喜欢把技术做出“视觉情绪”的前端开发者。我相信代码不仅是功能实现，
+      也是品牌表达的一部分。这个网站展示了我的工作方式：高对比视觉语言、可读的信息架构、
+      以及可持续维护的组件化思路。
+    </p>
+  </section>
+
+  <section class="blog card">
+    <div class="section-head">
+      <h2>博客</h2>
+      <p>按标签筛选文章（当前：{{activeTag}}）</p>
+    </div>
+
+    <div class="tag-filter">
+      <button
+        *ngFor="let tag of allTags"
+        (click)="selectTag(tag)"
+        [class.active]="tag === activeTag">
+        {{tag}}
+      </button>
+    </div>
+
+    <div class="post-grid">
+      <article class="post-card" *ngFor="let post of getFilteredPosts()">
+        <p class="post-card__date">{{post.date}}</p>
+        <h3>{{post.title}}</h3>
+        <p>{{post.excerpt}}</p>
+        <div class="post-card__tags">
+          <span *ngFor="let t of post.tags">#{{t}}</span>
+        </div>
+      </article>
+    </div>
+  </section>
 </div>
